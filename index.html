@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Notepad</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- CodeMirror Styles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/lib/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/theme/material-darker.min.css">
+
+  <!-- CodeMirror Core -->
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/lib/codemirror.min.js"></script>
+
+  <!-- CodeMirror Modes -->
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/python/python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/clike/clike.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/xml/xml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/css/css.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/php/php.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/ruby/ruby.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/markdown/markdown.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.14/mode/sql/sql.min.js"></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="left-controls">
+      <label for="mode-selector">Mode:</label>
+      <select id="mode-selector">
+        <option value="writing">✍️ Writing</option>
+        <option value="programming">👨‍💻 Programming</option>
+      </select>
+
+      <div class="lang-wrapper" id="lang-wrapper">
+        <label for="lang-selector">Language:</label>
+        <select id="lang-selector">
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="text/x-java">Java</option>
+          <option value="text/x-c++src">C++</option>
+          <option value="xml">XML</option>
+          <option value="htmlmixed">HTML</option>
+          <option value="css">CSS</option>
+          <option value="php">PHP</option>
+          <option value="ruby">Ruby</option>
+          <option value="markdown">Markdown</option>
+          <option value="sql">SQL</option>
+        </select>
+      </div>
+    </div>
+    <button id="dark-toggle">🌙 Toggle Dark Mode</button>
+  </header>
+
+  <main class="container">
+    <h1>📝 Simple Notepad</h1>
+
+    <textarea id="notepad" placeholder="Start typing..."></textarea>
+    <div id="code-editor"></div>
+
+    <div class="info-bar">
+      <span id="word-count">Words: 0</span>
+    </div>
+
+    <div class="buttons">
+      <button onclick="undo()">Undo</button>
+      <button onclick="copyText()">Copy</button>
+      <button onclick="clearNote()">Clear</button>
+      <button onclick="downloadNote()">Download</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
